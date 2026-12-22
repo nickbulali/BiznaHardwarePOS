@@ -19,8 +19,8 @@ describe('quantity', () => {
     expect(() => convertMilliUnits(1000n, -5n)).toThrow(RangeError);
   });
 
-  it('preserves quantity under generated factors', () => {
-    fc.assert(
+  it('preserves quantity under generated factors', async () => {
+    await fc.assert(
       fc.property(
         fc.bigInt({ min: 0n, max: 100_000_000n }),
         fc.bigInt({ min: 1n, max: 10_000n }),
@@ -31,8 +31,8 @@ describe('quantity', () => {
     );
   });
 
-  it('factor 1 is the identity', () => {
-    fc.assert(
+  it('factor 1 is the identity', async () => {
+    await fc.assert(
       fc.property(fc.bigInt({ min: 0n, max: 100_000_000n }), (quantity) => {
         expect(convertMilliUnits(quantity, 1n)).toBe(quantity);
       }),

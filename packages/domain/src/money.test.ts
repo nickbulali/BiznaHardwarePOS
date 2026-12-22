@@ -31,8 +31,8 @@ describe('money', () => {
     expect(() => multiplyMoneyByMilliUnits(100n, -1n)).toThrow(RangeError);
   });
 
-  it('addition is commutative and has zero as identity', () => {
-    fc.assert(
+  it('addition is commutative and has zero as identity', async () => {
+    await fc.assert(
       fc.property(amount, amount, (a, b) => {
         expect(addMoney(a, b)).toBe(addMoney(b, a));
         expect(addMoney(a, 0n)).toBe(a);
@@ -40,30 +40,33 @@ describe('money', () => {
     );
   });
 
-  it('subtraction undoes addition', () => {
-    fc.assert(
+  it('subtraction undoes addition', async () => {
+    await fc.assert(
       fc.property(amount, amount, (a, b) => {
         expect(subtractMoney(addMoney(a, b), b)).toBe(a);
       }),
     );
   });
 
-  it('whole-unit quantities never round', () => {
-    fc.assert(
+  it('whole-unit quantities never round', async () => {
+    await fc.assert(
       fc.property(amount, fc.bigInt({ min: 0n, max: 10_000n }), (price, units) => {
         expect(multiplyMoneyByMilliUnits(price, units * 1000n)).toBe(price * units);
       }),
     );
   });
 
-  it('half-up rounding stays within half a cent of the exact value', () => {
-    fc.assert(
+  it('half-up rounding stays within half a cent of the exact value', async () => {
+    await fc.assert(
       fc.property(amount, fc.bigInt({ min: 0n, max: 10_000_000n }), (price, qty) => {
         const rounded = multiplyMoneyByMilliUnits(price, qty);
         const exactTimes1000 = price * qty;
         const diff = rounded * 1000n - exactTimes1000;
-        expect(diff >= -500n && diff < 500n).toBe(true);
+        // Half-up: an exact half (remainder 500) rounds up, so diff is in (-500, 500].
+        expect(diff > -500n && diff <= 500n).toBe(true);
       }),
+      // Exact half (remainder 500/1000 of a cent), found by CI: always checked.
+      { examples: [[3_937_296_700n, 7_562_025n]] },
     );
   });
 });
