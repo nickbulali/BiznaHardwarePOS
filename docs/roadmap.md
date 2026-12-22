@@ -6,8 +6,8 @@ Mirror of AGENTS.md section 10. Keep both in sync.
 
 - [x] Init pnpm + Turborepo monorepo with the layout in AGENTS.md section 3
 - [x] Shared tsconfig, eslint (incl. import boundaries), prettier, commit hooks (installed on first `pnpm install` after `git init`)
-- [ ] `supabase init` ✅; local stack runs (needs Docker on the dev machine); separate Supabase projects for `dev`, `staging`, `prod`
-- [ ] PowerSync: local Docker service pointed at local Supabase (configured in `powersync/`, not yet started); PowerSync Cloud dev instance connected to the `dev` project
+- [ ] `supabase init` ✅; local stack runs ✅ (migrations, seed and pgTAP pass); separate Supabase projects for `dev`, `staging`, `prod` (not created yet)
+- [ ] PowerSync: local Docker service pointed at local Supabase ✅ (replicating; branch server connects and syncs with a dev token); PowerSync Cloud dev instance connected to the `dev` project (not created yet)
 - [x] Skeletons: branch-server (health route + PowerSync connected status), desktop (Electron main + renderer), owner-web (Supabase login page)
 - [ ] CI: install, lint, typecheck, unit tests, `supabase db reset` + `supabase test db`, build (workflow written; first run pending a GitHub remote)
 - [x] ADRs: `0001-supabase-powersync.md`, `0002-money-and-quantities.md`, `0003-branch-server-topology.md` (proposed), `0004-electron-desktop.md`; `docs/glossary.md`

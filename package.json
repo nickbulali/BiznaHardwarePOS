@@ -18,7 +18,7 @@
     "db:types": "supabase gen types typescript --local --schema public > packages/contracts/src/database.types.ts && prettier --write packages/contracts/src/database.types.ts",
     "powersync:up": "powersync docker start",
     "powersync:down": "powersync docker stop",
-    "powersync:token": "powersync generate token --subject=dev-device"
+    "powersync:token": "node scripts/powersync-token.mjs"
   },
   "devDependencies": {
     "@bizna/config": "workspace:*",
