@@ -1,0 +1,28 @@
+node_modules
+.pnpm-store
+dist
+out
+release
+.turbo
+coverage
+*.log
+*.tsbuildinfo
+
+# Secrets: only *.example files are committed (AGENTS.md rule 24)
+.env
+.env.*
+!.env.example
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches
+
+# Local SQLite databases (branch server, standalone desktop)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Playwright
+test-results
+playwright-report

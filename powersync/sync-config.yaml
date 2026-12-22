@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://unpkg.com/@powersync/service-sync-rules@latest/schema/sync_config.json
+
+# Sync Streams: what each branch server downloads (AGENTS.md rule 15). They mirror RLS and
+# are reviewed together with it. Docs: https://docs.powersync.com/sync/streams/overview
+#
+# Planned streams (added with their tables, migrations and client schema in the same PR):
+#   Phase 1  global (auto-subscribed): catalogue, units, tax rates, price tiers, roles,
+#            permissions, settings.
+#   Phase 1  branch reference data, resolved from devices.auth_user_id = auth.user_id():
+#            staff, customers, suppliers, stock levels and movements.
+#   Phase 3  branch documents: open + closed in the last 90 days; parameterised on-demand
+#            stream for older documents.
+#
+# Never sync data a branch is not allowed to see, or whole-history tables to every device.
+
+config:
+  edition: 3
+
+streams: {}

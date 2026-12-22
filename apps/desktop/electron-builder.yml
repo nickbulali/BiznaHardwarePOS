@@ -1,0 +1,14 @@
+# Windows-first packaging. Code signing, auto-update channel and the branch server as a
+# Windows service are Phase 8 tasks (AGENTS.md section 10).
+appId: com.bizna.hardware-pos
+productName: Bizna Hardware POS
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

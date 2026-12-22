@@ -1,0 +1,7 @@
+# Local PowerSync service (+ its bucket storage) pointed at local Supabase.
+# The stack itself is generated and maintained by the PowerSync CLI in powersync/docker;
+# prefer `pnpm powersync:up` (= `powersync docker start`). This file lets plain
+# `docker compose -f infra/docker-compose.yml up -d` start the same stack.
+include:
+  - path: ../powersync/docker/docker-compose.yaml
+    env_file: ../powersync/docker/.env

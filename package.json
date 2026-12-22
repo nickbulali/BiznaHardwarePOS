@@ -1,0 +1,66 @@
+{
+  "name": "bizna-hardware-pos",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "dev": "turbo run dev --parallel --filter=branch-server --filter=desktop --filter=owner-web",
+    "build": "turbo run build",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "test:sync": "pnpm --filter branch-server test:sync",
+    "db:types": "supabase gen types typescript --local --schema public > packages/contracts/src/database.types.ts && prettier --write packages/contracts/src/database.types.ts",
+    "powersync:up": "powersync docker start",
+    "powersync:down": "powersync docker stop",
+    "powersync:token": "powersync generate token --subject=dev-device"
+  },
+  "devDependencies": {
+    "@bizna/config": "workspace:*",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "lint-staged": "17.7.1",
+    "powersync": "0.10.7",
+    "prettier": "3.10.3",
+    "simple-git-hooks": "2.14.0",
+    "supabase": "3.7.0",
+    "turbo": "2.11.17",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged",
+    "commit-msg": "pnpm exec commitlint --edit \"$1\""
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css,html}": "prettier --write"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "electron",
+      "esbuild",
+      "simple-git-hooks",
+      "supabase"
+    ]
+  }
+}

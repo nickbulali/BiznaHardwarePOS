@@ -1,0 +1,3 @@
+/* Shared Tailwind entry: apps import this once. @source lets Tailwind see classes used in this package. */
+@import 'tailwindcss';
+@source '.';

@@ -1,0 +1,20 @@
+{
+  "name": "@bizna/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./money": "./src/money.ts",
+    "./quantity": "./src/quantity.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "5.0.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

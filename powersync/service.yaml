@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://unpkg.com/@powersync/cli-schemas@latest/json-schema/service-config.json
+
+# Self-hosted PowerSync service for LOCAL DEVELOPMENT AND CI only, replicating from local
+# Supabase (`supabase start`). Production uses PowerSync Cloud (docs/adr/0001-supabase-powersync.md).
+# Scaffolded with `powersync init self-hosted` + `powersync docker configure --database=external --storage=postgres`.
+# Only `PS_*` environment variables are substituted by `!env`; values live in powersync/docker/.env.
+
+_type: self-hosted
+
+telemetry:
+  disable_telemetry_sharing: false
+
+sync_config:
+  path: sync-config.yaml
+
+api:
+  tokens:
+    - dev-token-do-not-use-in-production
+
+# Local Supabase Postgres, reached from inside Docker. Local Postgres has no TLS, and
+# pgwire ignores `sslmode` in the URI, so it is set as a key.
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_DATA_SOURCE_URI
+      sslmode: disable
+
+# Bucket storage: the pg-storage container from powersync/docker.
+storage:
+  type: postgresql
+  uri: !env PS_STORAGE_SOURCE_URI
+  sslmode: disable
+
+# Local Supabase signs JWTs with ES256 keys, so `supabase: true` cannot be used:
+# verify against its JWKS endpoint instead. Local addresses are blocked by default.
+# The HS256 key lets `pnpm powersync:token` sign Phase 0 dev tokens for the branch server;
+# TODO(phase-1): remove it once branch servers authenticate as Supabase device accounts.
+client_auth:
+  jwks_uri: http://host.docker.internal:54321/auth/v1/.well-known/jwks.json
+  jwks:
+    keys:
+      - kty: oct
+        alg: HS256
+        kid: powersync-dev
+        k: !env PS_DEV_JWT_KEY
+  audience:
+    - authenticated
+    - powersync-dev
+  block_local_jwks: false
+
+healthcheck:
+  probes:
+    use_http: true

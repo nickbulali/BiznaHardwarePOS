@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+supabase/config.jsonc
+supabase/.temp
+powersync/docker
+packages/contracts/src/database.types.ts
+AGENTS.md
