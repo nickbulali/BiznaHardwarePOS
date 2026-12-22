@@ -3,7 +3,17 @@ import { loadConfig } from '../src/config.js';
 
 describe('loadConfig', () => {
   it('uses safe defaults with no environment', () => {
-    expect(loadConfig({})).toEqual({ host: '127.0.0.1', port: 3100, dbPath: 'branch.db' });
+    expect(loadConfig({})).toEqual({
+      host: '127.0.0.1',
+      port: 3100,
+      dbPath: 'branch.db',
+      corsOrigins: ['null', 'http://127.0.0.1:5174'],
+    });
+  });
+
+  it('parses a comma-separated CORS allowlist', () => {
+    const config = loadConfig({ BRANCH_SERVER_CORS_ORIGINS: ' null , http://10.0.0.5:5174 ,' });
+    expect(config.corsOrigins).toEqual(['null', 'http://10.0.0.5:5174']);
   });
 
   it('treats empty values as unset, so sync stays off', () => {

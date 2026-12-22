@@ -17,6 +17,7 @@
   "dependencies": {
     "@bizna/contracts": "workspace:*",
     "@bizna/powersync-schema": "workspace:*",
+    "@fastify/cors": "11.4.3",
     "@powersync/common": "2.5.1",
     "@powersync/node": "1.4.1",
     "better-sqlite3": "12.11.1",

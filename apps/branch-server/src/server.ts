@@ -1,3 +1,4 @@
+import cors from '@fastify/cors';
 import Fastify, { type FastifyInstance } from 'fastify';
 import packageJson from '../package.json' with { type: 'json' };
 import type { BranchServerConfig } from './config.js';
@@ -18,6 +19,9 @@ export interface BranchServer {
 export function createBranchServer(config: BranchServerConfig): BranchServer {
   const app = Fastify({ logger: true });
   const sync = openBranchSync(config);
+
+  // Only listed till origins get CORS headers; other browser pages cannot read responses.
+  void app.register(cors, { origin: config.corsOrigins });
 
   registerHealthRoute(app, { version: packageJson.version, powerSyncStatus: sync.status });
 
